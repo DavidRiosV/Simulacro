@@ -20,7 +20,7 @@
                     <a class="nav-link" href="{% url 'rutina_crear' %}">Crear rutina</a>
                     <a class="nav-link" href="{% url 'rutina_lista' %}">Listar Todas</a>
                     <a class="nav-link" href="{% url 'rutina_buscar' %}">Búsqueda</a>
-                {% elif user.groups.all.0.name == 'Clientes' %}
+                {% elif user.groups.all.0.name == 'Cliente' %}
                     <a class="nav-link" href="{% url 'mis_clientes' %}">Mis Clientes</a>
                     <a class="nav-link" href="{% url 'rutina_buscar' %}">Búsqueda</a>
                 {% endif %}

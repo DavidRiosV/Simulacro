@@ -64,8 +64,13 @@ def registro_cliente_view(request):
     if request.method == "POST":
         if formulario.is_valid():
             usuario = formulario.save()
-            grupo, _ = Group.objects.get_or_create(name='Cliente')
+            grupo, _ = Group.objects.get_or_create(name='Clientes')
             usuario.groups.add(grupo)
+            # Creamos automaticamente el ClienteGimnasio asociado al usuario
+            ClienteGimnasio.objects.create(
+                nombre=usuario.username,
+                usuario=usuario
+            )
             messages.success(request, "Cliente registrado correctamente")
             return redirect('login')
 
