@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load bootstrap_icons %}
+
+{% block content %}
+<h2>Lista de Rutinas</h2>
+
+{% if rutina %}
+<div class="row">
+    {% for r in rutina %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ r.nombre }}</h5>
+                <p class="card-text">{{ r.descripcion }}</p>
+                <p><strong>Tipo de Ejercicio:</strong> {{ r.tipo_ejercicio }}</p>
+                <p><strong>Duracion:</strong> {{ r.duracion }}</p>
+                <p><strong>Fecha de incio:</strong> {{ r.fecha_inicio }}</p>
+                <p><strong>Fecha final:</strong> {{ r.fecha_fin }}</p>
+                <p><strong>Completada:</strong> {{ r.completada }}</p>
+                <p><strong>Entrenador:</strong> {{ r.entrenador_responsable }}</p>
+                <p><strong>Clientes:</strong>
+                    <ul>
+                        {% for cliente in r.clientes.all %}
+                        <li>{{ cliente.nombre }}</li>
+                        {% endfor %}
+                    </ul>
+                </p>
+
+                {% if user.groups.all.0.name == 'Entrenadores' %}
+                    {% if r.entrenador_responsable == user %}
+                    <a href="{% url 'rutina_editar' r.id %}" 
+                       class="btn btn-warning btn-sm">
+                        {% bs_icon 'pencil' %}
+                    </a>
+                    <form action="{% url 'rutina_eliminar' r.id %}" 
+                          method="post" 
+                          class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" 
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('¿Estás seguro de que quieres eliminar esta rutina?')">
+                            {% bs_icon 'trash' %}
+                        </button>
+                    </form>
+                    {% endif %}
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No hay rutinas disponibles</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Mis Clientes</h2>
+
+{% if clientes %}
+<div class="row">
+    {% for clientes_gimnasio in clientes %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ clientes_gimnasio.nombre }}</h5>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No tienes clientes registrados</p>
+{% endif %}
+
+{% endblock %}

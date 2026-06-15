@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'veterinaria',
+    'examen',
     'django_bootstrap5',
     'django_bootstrap_icons',
     'django_seed',
@@ -126,4 +126,4 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-AUTH_USER_MODEL = 'veterinaria.Usuario'
+AUTH_USER_MODEL = 'examen.Usuario'
